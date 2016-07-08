@@ -1,0 +1,92 @@
+The camera class can be used to set up a simple first-person camera. To integrate it with your code you need to (i) set up callback mechanisms for keys, mouse buttons, and cursor movement, (ii) call a function for updating the view matrix inside the rendering loop, and finally (iii) retrieve the model, view, and projection matrices set up by the camera and make them available to your shaders. The following pieces of code illustrate how to set this up in ``program.cpp``.
+
+The first thing we have to do is include the camera class and instantiate it using the aspect ratio of the window. Both ``mWidth`` and ``mHeight`` can be found in ``gloom/gloom.hpp``.
+
+.. code-block:: cpp
+
+  #include "gloom/camera.hpp"
+
+  Gloom::Camera camera((GLfloat)mWidth/(GLfloat)mHeight);
+
+The next step is to set up callback mechanisms using GLFW. Make sure to add the necessary functions to your ``program.hpp`` header file.
+
+.. code-block:: cpp
+
+  // ...
+
+  void runProgram(GLFWwindow* mWindow)
+  {
+    // Set GLFW callback mechanisms
+    glfwSetKeyCallback(mWindow, keyboardCallback);
+    glfwSetMouseButtonCallback(mWindow, mouseButtonCallback);
+    glfwSetCursorPosCallback(mWindow, cursorCallback);
+
+    // ...
+  }
+
+  void keyboardCallback(GLFWwindow* window, int key, int scancode,
+                        int action, int mods)
+  {
+    // ...
+
+    camera.handleKeyboardInputs(key, action);
+  }
+
+  void mouseButtonCallback(GLFWwindow* window, int button, int action,
+                           int mods)
+  {
+    camera.handleMouseButtonInputs(button, action);
+  }
+
+  void cursorCallback(GLFWwindow* window, double xpos, double ypos)
+  {
+    camera.handleCursorPosInput(xpos, ypos);
+  }
+
+With the callback mechanisms correctly linked with the camera class, the view matrix can be updated, per frame, inside the rendering loop. The function for updating the view matrix relies on the frame time in order to balance the computer performance with movement velocity.
+
+.. code-block:: cpp
+
+  // ...
+
+  // Variables for keeping track of frame time
+  GLfloat deltaTime, lastFrame = 0.0f;
+
+  // Rendering Loop
+  while (!glfwWindowShouldClose(mWindow))
+  {
+    // Compute the time the last frame took
+    GLfloat currentFrame = glfwGetTime();
+    deltaTime = currentFrame - lastFrame;
+    lastFrame = currentFrame;
+
+    // Update camera
+    camera.updateCamera(deltaTime);
+
+    // ...
+  }
+
+Now that the view matrix is updated every frame, we can retrieve the model, view, and projection matrices from the camera class using the ``getMVP()`` function inside the rendering loop. If all you want is the view matrix, then it can be obtained by using the ``getViewMatrix()`` function. Uniform variables can be used to assign these matrices to your shaders. Remember to activate the relevant shader before setting the uniform variable.
+
+.. code-block:: cpp
+
+  glm::mat4 projection, view, model;
+  camera.getMVP(projection, view, model);
+
+Below is a listing of the default camera controls:
+
++-----+---------------+
+| Key | Movement      |
++=====+===============+
+| W   | Forward       |
++-----+---------------+
+| A   | Backward      |
++-----+---------------+
+| S   | Strafe left   |
++-----+---------------+
+| D   | Strafe right  |
++-----+---------------+
+| Q   | Vertical down |
++-----+---------------+
+| E   | Vertical up   |
++-----+---------------+
