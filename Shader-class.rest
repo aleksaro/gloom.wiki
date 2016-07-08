@@ -1,0 +1,34 @@
+The class for loading shaders can be used as follows:
+
+.. code-block:: cpp
+
+  #include "gloom/shader.hpp"
+
+  // ...
+
+  Gloom::Shader shader;
+  shader.attach("path_to_vertex_shader.vert");
+  shader.attach("path_to_fragment_shader.frag");
+  shader.link();
+
+If all you are going to use are vertex and fragment shaders, then the piece of code above can be replaced by this:
+
+.. code-block:: cpp
+
+  Gloom::Shader shader;
+  shader.makeBasicShader("path_to_vertex_shader.vert",
+                         "path_to_fragment_shader.frag");
+
+The shader program can be activated and deactivated as needed after you have linked the attached shaders. Below is an example from inside the rendering loop:
+
+.. code-block:: cpp
+
+  // Activate shader program
+  shader.activate();
+
+  // Perform draw calls using, for example, glDrawArrays
+
+  // Deactivate shader program
+  shader.deactivate();
+
+Remember to delete the shader program when exiting, e.g. ``shader.destroy();``.
