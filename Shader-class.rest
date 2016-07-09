@@ -32,3 +32,25 @@ The shader program can be activated and deactivated as needed after you have lin
   shader.deactivate();
 
 Remember to delete the shader program when exiting, e.g. ``shader.destroy();``.
+
+The shader class creates different shaders depending on the extension of the incoming text file. An overview of this relationship can be seen in the table below:
+
++-----------+-------------+
+| Extension | Type        |
++===========+=============+
+| ``.vert`` | `Vertex`_   |
++-----------+-------------+
+| ``.frag`` | `Fragment`_ |
++-----------+-------------+
+| ``.geom`` | `Geometry`_ |
++-----------+-------------+
+| ``.comp`` | `Compute`_  |
++-----------+-------------+
+
+
+.. Links
+
+.. _Vertex: https://www.opengl.org/wiki/Vertex_Shader
+.. _Fragment: https://www.opengl.org/wiki/Fragment_Shader
+.. _Geometry: https://www.opengl.org/wiki/Geometry_Shader
+.. _Compute: https://www.opengl.org/wiki/Compute_Shader
