@@ -35,17 +35,21 @@ Remember to delete the shader program when exiting, e.g. ``shader.destroy();``.
 
 The shader class creates different shaders depending on the extension of the incoming text file. An overview of this relationship can be seen in the table below:
 
-+-----------+-------------+
-| Extension | Type        |
-+===========+=============+
-| ``.vert`` | `Vertex`_   |
-+-----------+-------------+
-| ``.frag`` | `Fragment`_ |
-+-----------+-------------+
-| ``.geom`` | `Geometry`_ |
-+-----------+-------------+
-| ``.comp`` | `Compute`_  |
-+-----------+-------------+
++-----------+----------------------------+
+| Extension | Type                       |
++===========+============================+
+| ``.vert`` | `Vertex`_                  |
++-----------+----------------------------+
+| ``.frag`` | `Fragment`_                |
++-----------+----------------------------+
+| ``.geom`` | `Geometry`_                |
++-----------+----------------------------+
+| ``.tcs``  | `Tessellation Control`_    |
++-----------+----------------------------+
+| ``.tes``  | `Tessellation Evaluation`_ |
++-----------+----------------------------+
+| ``.comp`` | `Compute`_                 |
++-----------+----------------------------+
 
 
 .. Links
@@ -53,4 +57,6 @@ The shader class creates different shaders depending on the extension of the inc
 .. _Vertex: https://www.opengl.org/wiki/Vertex_Shader
 .. _Fragment: https://www.opengl.org/wiki/Fragment_Shader
 .. _Geometry: https://www.opengl.org/wiki/Geometry_Shader
+.. _Tessellation Control: https://www.opengl.org/wiki/Tessellation_Control_Shader
+.. _Tessellation Evaluation: https://www.opengl.org/wiki/Tessellation_Evaluation_Shader
 .. _Compute: https://www.opengl.org/wiki/Compute_Shader
