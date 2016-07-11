@@ -12,8 +12,6 @@ The next step is to set up callback mechanisms using GLFW. Make sure to add the 
 
 .. code-block:: cpp
 
-  // ...
-
   void runProgram(GLFWwindow* mWindow)
   {
     // Set GLFW callback mechanisms
@@ -46,8 +44,6 @@ The next step is to set up callback mechanisms using GLFW. Make sure to add the 
 With the callback mechanisms correctly linked with the camera class, the view matrix can be updated, per frame, inside the rendering loop. The function for updating the view matrix relies on the frame time in order to balance the computer performance with movement velocity.
 
 .. code-block:: cpp
-
-  // ...
 
   // Variables for keeping track of frame time
   GLfloat deltaTime, lastFrame = 0.0f;
