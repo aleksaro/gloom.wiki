@@ -38,7 +38,7 @@ The shader class creates different shaders depending on the extension of the inc
 +-----------+----------------------------+
 | Extension | Type                       |
 +===========+============================+
-| ``.vert`` | `Vertex`_                  |
+| ``.comp`` | `Compute`_                 |
 +-----------+----------------------------+
 | ``.frag`` | `Fragment`_                |
 +-----------+----------------------------+
@@ -48,7 +48,7 @@ The shader class creates different shaders depending on the extension of the inc
 +-----------+----------------------------+
 | ``.tes``  | `Tessellation Evaluation`_ |
 +-----------+----------------------------+
-| ``.comp`` | `Compute`_                 |
+| ``.vert`` | `Vertex`_                  |
 +-----------+----------------------------+
 
 
