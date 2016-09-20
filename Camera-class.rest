@@ -1,23 +1,23 @@
-The camera class can be used to set up a simple first-person camera. To integrate it with your code you need to (i) set up callback mechanisms for keys, mouse buttons, and cursor movement, (ii) call a function for updating the view matrix inside the rendering loop, and finally (iii) retrieve the model, view, and projection matrices set up by the camera and make them available to your shaders. The following pieces of code illustrate how to set this up in ``program.cpp``.
+The camera class can be used to set up a simple first-person camera. To integrate it with your code you need to (i) set up callback mechanisms for keys, mouse buttons, and cursor movement, (ii) call a function for updating the view matrix inside the rendering loop, and finally (iii) retrieve the view matrix set up by the camera and make them available to your shaders. The following pieces of code illustrate how to set this up in ``program.cpp``.
 
-The first thing we have to do is include the camera class and instantiate it using the aspect ratio of the window. Both ``mWidth`` and ``mHeight`` can be found in ``gloom/gloom.hpp``.
+The first thing we have to do is include the camera class and instantiate it. The constructor has three optional paramaters: default camera position (``glm::vec3``), movement speed (``GLfloat``), and mouse sensitivity (``GLfloat``).
 
 .. code-block:: cpp
 
   #include "gloom/camera.hpp"
 
-  Gloom::Camera camera((GLfloat)mWidth/(GLfloat)mHeight);
+  Gloom::Camera camera;
 
 The next step is to set up callback mechanisms using GLFW. Make sure to add the necessary functions to your ``program.hpp`` header file.
 
 .. code-block:: cpp
 
-  void runProgram(GLFWwindow* mWindow)
+  void runProgram(GLFWwindow* window)
   {
     // Set GLFW callback mechanisms
-    glfwSetKeyCallback(mWindow, keyboardCallback);
-    glfwSetMouseButtonCallback(mWindow, mouseButtonCallback);
-    glfwSetCursorPosCallback(mWindow, cursorCallback);
+    glfwSetKeyCallback(window, keyboardCallback);
+    glfwSetMouseButtonCallback(window, mouseButtonCallback);
+    glfwSetCursorPosCallback(window, cursorCallback);
 
     // ...
   }
@@ -49,7 +49,7 @@ With the callback mechanisms correctly linked with the camera class, the view ma
   GLfloat deltaTime, lastFrame = 0.0f;
 
   // Rendering Loop
-  while (!glfwWindowShouldClose(mWindow))
+  while (!glfwWindowShouldClose(window))
   {
     // Compute the time the last frame took
     GLfloat currentFrame = glfwGetTime();
@@ -62,12 +62,30 @@ With the callback mechanisms correctly linked with the camera class, the view ma
     // ...
   }
 
-Now that the view matrix is updated every frame, we can retrieve the model, view, and projection matrices from the camera class using the ``getMVP()`` function inside the rendering loop. If all you want is the view matrix, then it can be obtained by using the ``getViewMatrix()`` function. Uniform variables can be used to assign these matrices to your shaders. Remember to activate the relevant shader before setting the uniform variable.
+Now that the view matrix is updated every frame, we can retrieve it from the camera class using the ``getViewMatrix()`` function inside the rendering loop.
+
+In addition to a view matrix, you will most likely also need a model matrix and a projection matrix. Below is a simple example for how to set this up. The model matrix is set to the identity matrix which means it will not do anything. A perspective projection is created using GLM with the following parameters: vertical field of view expressed in radians, aspect ratio using ``windowWidth`` and ``windowHeight`` from ``gloom/gloom.hpp``, and the distance from the viewer to the near and far clipping planes.
+
 
 .. code-block:: cpp
 
-  glm::mat4 projection, view, model;
-  camera.getMVP(projection, view, model);
+  #include <glm/glm.hpp>
+  #include <glm/gtc/matrix_transform.hpp>
+
+  // ...
+
+  GLfloat fovy     = glm::radians(45.0f);
+  GLfloat aspect   = windowWidth / windowHeight;
+  GLfloat nearClip = 0.1f;
+  GLfloat farClip  = 1000.0f;
+
+  // Set up default projection matrix
+  glm::mat4 matProj = glm::perspective(fovy, aspect, nearClip, farClip);
+
+  // Let the model matrix be the identity matrix
+  glm::mat4 matModel = glm::mat4(1.0f);
+
+Once you have your model, view, and projection matrices available, they can be assigned to your shader programs using uniform variables. Remember to activate the relevant shader before setting a uniform variable.
 
 Below is a listing of the default camera controls:
 
